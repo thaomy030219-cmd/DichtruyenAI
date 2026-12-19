@@ -6,9 +6,9 @@ import {
 } from '../src/services/workflows/analyze/modelRouting';
 
 describe('deep analysis model routing', () => {
-    it('prefers Hydrogen for chunk analysis and synthesis', () => {
-        expect(DEEP_ANALYSIS_CHUNK_MODELS[0]).toBe('gemini-4-hydrogen');
-        expect(DEEP_ANALYSIS_SYNTHESIS_MODELS[0]).toBe('gemini-4-hydrogen');
+    it('prefers Helium then Hydrogen for chunk analysis and synthesis', () => {
+        expect(DEEP_ANALYSIS_CHUNK_MODELS.slice(0, 2)).toEqual(['gemini-helium', 'gemini-4-hydrogen']);
+        expect(DEEP_ANALYSIS_SYNTHESIS_MODELS.slice(0, 2)).toEqual(['gemini-helium', 'gemini-4-hydrogen']);
     });
 
     it('keeps 3.1 Pro as the final difficult-case fallback', () => {

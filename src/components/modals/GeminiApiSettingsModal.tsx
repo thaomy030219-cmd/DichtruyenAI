@@ -26,9 +26,9 @@ export const GeminiApiSettingsModal = ({ onClose, onSave }: Props) => {
         return () => checkRef.current?.abort();
     }, []);
 
-    const checkKeys = async (event: React.FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        if (checking || !input.trim()) return;
+    const checkKeys = async (refresh = false) => {
+        const keys = refresh ? projects.map(project => project.key).join('\n') : input;
+        if (checking || !keys.trim()) return;
 
         const controller = new AbortController();
         checkRef.current = controller;
@@ -36,8 +36,15 @@ export const GeminiApiSettingsModal = ({ onClose, onSave }: Props) => {
         setMessage('');
         setIssues([]);
         try {
-            const result = await importGeminiProjects(input, projects, controller.signal);
+            const result = await importGeminiProjects(keys, projects, controller.signal);
             setProjects(result.projects);
+            if (refresh) {
+                const failed = result.errors.length;
+                const status = `Đã cập nhật danh sách model cho ${result.accepted}/${projects.length} key.`;
+                setMessage(status + (failed ? ` Giữ danh sách cũ cho ${failed} key gặp lỗi.` : '') +
+                    (result.accepted ? ' Bấm Lưu API để áp dụng.' : ''));
+                return;
+            }
             setInput(result.errors.map(issue => issue.input).join('\n'));
             setIssues(result.errors);
             const status = `Đã kiểm tra và thêm ${result.accepted} key.`;
@@ -61,7 +68,7 @@ export const GeminiApiSettingsModal = ({ onClose, onSave }: Props) => {
                 <p>Dán nhiều key Free Tier, mỗi dòng một key hoặc ngăn cách bằng dấu phẩy. Có thể ghi Project ID trước key, cách nhau bằng dấu cách.</p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">Các key cùng project dùng chung quota. Project ID giúp app gộp các key dùng chung hạn mức. Key được lưu trong trình duyệt sau khi bạn bấm Lưu API.</p>
                 <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noreferrer" className="inline-block text-primary-600 dark:text-primary-400 underline">Xem API key và Project ID trong AI Studio</a>
-                <form onSubmit={checkKeys} className="space-y-3">
+                <form onSubmit={event => { event.preventDefault(); void checkKeys(); }} className="space-y-3">
                     <label className="block">
                         <span className="mb-1 block font-medium">Danh sách Gemini API key</span>
                         <textarea value={input} onChange={event => { setInput(event.target.value); setIssues([]); setMessage(''); }}
@@ -76,6 +83,12 @@ export const GeminiApiSettingsModal = ({ onClose, onSave }: Props) => {
                         {showKeys ? 'Ẩn key' : 'Hiện key'}
                     </button>
                 </form>
+                {projects.length > 0 && (
+                    <button type="button" disabled={checking || !!input.trim()} onClick={() => void checkKeys(true)}
+                        className="rounded-lg border border-primary-500 px-3 py-2 font-medium text-primary-600 dark:text-primary-400 disabled:opacity-50">
+                        Cập nhật danh sách model
+                    </button>
+                )}
                 {message && <p role="status" className="text-xs text-slate-600 dark:text-slate-300">{message}</p>}
                 {issues.length > 0 && (
                     <ul className="max-h-36 list-disc space-y-1 overflow-y-auto pl-5 text-xs text-rose-700 dark:text-rose-300">

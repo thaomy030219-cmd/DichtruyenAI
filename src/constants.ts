@@ -25,6 +25,7 @@ export const ACCESS_CONFIG = {
 // Gemini API project limits on Free Tier.
 export const MODEL_CONFIGS: ModelQuota[] = [
   { id: 'gemini-3.1-pro-preview', name: 'Gemini 3.1 Pro', rpmLimit: 0, rpdLimit: 0, priority: 2 },
+  { id: 'gemini-helium', name: 'Gemini Helium', rpmLimit: 5, rpdLimit: 20, priority: 0.9 },
   { id: 'gemini-4-hydrogen', name: 'Gemini 4 Hydrogen', rpmLimit: 5, rpdLimit: 20, priority: 1 },
   { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', rpmLimit: 5, rpdLimit: 20, priority: 2.8 },
   { id: 'gemini-3.6-flash', name: 'Gemini 3.6 Flash', rpmLimit: 5, rpdLimit: 20, priority: 4 },
@@ -39,7 +40,7 @@ export const TIER_MODELS = {
   FLASH_POOL: MODEL_CONFIGS.filter(model => model.id !== 'gemini-3.1-pro-preview').map(model => model.id),
 };
 
-export const TRANSLATION_MODEL_IDS = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview'] as const;
+export const TRANSLATION_MODEL_IDS = ['gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-3.1-pro-preview'] as const;
 export const SUPPORT_MODEL_IDS = ['gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemma-4-31b-it', 'gemma-4-26b-a4b-it'] as const;
 
 export const DEFAULT_ENABLED_MODEL_IDS = MODEL_CONFIGS.filter(model => model.rpdLimit > 0).map(model => model.id);

@@ -234,7 +234,7 @@ CRITICAL: DO NOT TRANSLATE THE TAGS. ALWAYS OUTPUT THE EXACT TAGS (e.g. ${startT
                     contents: fullPrompt,
                     config: {
                         systemInstruction: finalPrompt,
-                        ...(['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash'].includes(mid) ? {} : { temperature: 0.2 }),
+                        ...(['gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash'].includes(mid) ? {} : { temperature: 0.2 }),
                         safetySettings: SAFETY_SETTINGS,
                         maxOutputTokens: 65536
                     }

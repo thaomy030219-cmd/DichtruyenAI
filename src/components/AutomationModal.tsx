@@ -201,10 +201,10 @@ export const AutomationModal: React.FC<AutomationModalProps> = ({
                                 </div>
                                 <p className="text-[10px] text-slate-500 mt-2 italic">
                                     {tier === 'lite'        && '* Chế độ Lite: Dùng Gemini 3 Flash để dịch nhanh.'}
-                                    {tier === 'flash'       && '* Chế độ Flash: ưu tiên Hydrogen và các model Flash.'}
-                                    {tier === 'normal'      && '* Chế độ Normal: 2 luồng, ưu tiên Hydrogen.'}
-                                    {tier === 'pro'         && '* Chế độ Pro: 2 luồng, ưu tiên Hydrogen.'}
-                                    {tier === 'full'        && '* Chế độ Full: 3 luồng, ưu tiên Hydrogen và chuyển sang Flash khi cần.'}
+                                    {tier === 'flash'       && '* Chế độ Flash: ưu tiên Helium, Hydrogen và các model Flash.'}
+                                    {tier === 'normal'      && '* Chế độ Normal: 2 luồng, ưu tiên Helium và Hydrogen.'}
+                                    {tier === 'pro'         && '* Chế độ Pro: 2 luồng, ưu tiên Helium và Hydrogen.'}
+                                    {tier === 'full'        && '* Chế độ Full: 3 luồng, ưu tiên Helium và Hydrogen, chuyển sang Flash khi cần.'}
                                 </p>
                             </div>
                         )}

@@ -59,8 +59,8 @@ export const autoAnalyzeStory = async (
 
         const batch = chunks.slice(i, i + CONCURRENCY);
         const batchPromises = batch.map((chunk) => {
-            const flashModels = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-3.6-flash'].filter(id => enabledModels?.includes(id) ?? true);
-            if (flashModels.length === 0) flashModels.push('gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-3.6-flash');
+            const flashModels = ['gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-3.6-flash'].filter(id => enabledModels?.includes(id) ?? true);
+            if (flashModels.length === 0) flashModels.push('gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-3.6-flash');
             
             const performAnalysis = async (mid: string, ai: GoogleGenAI) => {
                 try {
@@ -127,8 +127,8 @@ LƯU Ý QUAN TRỌNG:
 
     let synthesis: any;
     {
-        const fallbackModels = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-3.6-flash'].filter(id => enabledModels?.includes(id) ?? true);
-        if (fallbackModels.length === 0) fallbackModels.push('gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-3.6-flash');
+        const fallbackModels = ['gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-3.6-flash'].filter(id => enabledModels?.includes(id) ?? true);
+        if (fallbackModels.length === 0) fallbackModels.push('gemini-helium', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-3.6-flash');
         synthesis = await smartExecution(fallbackModels, async (mid, ai) => {
             const res = await ai.models.generateContent({
                 model: mid, 

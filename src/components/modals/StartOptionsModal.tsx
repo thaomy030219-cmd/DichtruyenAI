@@ -27,11 +27,11 @@ export const StartOptionsModal: React.FC<StartOptionsModalProps> = ({ isOpen, on
                         </button>
                         <button onClick={() => setSelectedTier('flash')} className={`w-full p-4 rounded-2xl flex items-start gap-4 transition-all group text-left border ${selectedTier === 'flash' ? 'bg-primary-50 border-primary-300 ring-2 ring-primary-200 shadow-md' : 'bg-white border-slate-200 hover:border-primary-200'}`}>
                             <div className={`p-3 rounded-xl shadow-sm transition-colors ${selectedTier === 'flash' ? 'bg-primary-500 text-white' : 'bg-primary-50 text-primary-500 group-hover:bg-primary-100'}`}><Zap className="w-6 h-6" /></div>
-                            <div><h4 className={`font-bold text-sm ${selectedTier === 'flash' ? 'text-primary-800' : 'text-slate-700'}`}>Flash Mode</h4><p className="text-xs text-slate-500">Ưu tiên Hydrogen và các model Flash.</p></div>
+                            <div><h4 className={`font-bold text-sm ${selectedTier === 'flash' ? 'text-primary-800' : 'text-slate-700'}`}>Flash Mode</h4><p className="text-xs text-slate-500">Ưu tiên Helium, Hydrogen và các model Flash.</p></div>
                         </button>
                         <button onClick={() => setSelectedTier('normal')} className={`w-full p-4 rounded-2xl flex items-start gap-4 transition-all group text-left border ${selectedTier === 'normal' ? 'bg-primary-50 border-primary-300 ring-2 ring-primary-200 shadow-md' : 'bg-white border-slate-200 hover:border-primary-200'}`}>
                             <div className={`p-3 rounded-xl shadow-sm transition-colors ${selectedTier === 'normal' ? 'bg-primary-500 text-white' : 'bg-primary-50 text-primary-500 group-hover:bg-primary-100'}`}><Activity className="w-6 h-6" /></div>
-                            <div><h4 className={`font-bold text-sm ${selectedTier === 'normal' ? 'text-primary-800' : 'text-slate-700'}`}>Normal Mode (Khuyên dùng)</h4><p className="text-xs text-slate-500">Dịch với 2 luồng, ưu tiên Hydrogen.</p></div>
+                            <div><h4 className={`font-bold text-sm ${selectedTier === 'normal' ? 'text-primary-800' : 'text-slate-700'}`}>Normal Mode (Khuyên dùng)</h4><p className="text-xs text-slate-500">Dịch với 2 luồng, ưu tiên Helium và Hydrogen.</p></div>
                         </button>
                         <button onClick={() => setSelectedTier('pro')} className={`w-full p-4 rounded-2xl flex items-start gap-4 transition-all group text-left border ${selectedTier === 'pro' ? 'bg-purple-50 border-purple-300 ring-2 ring-purple-200 shadow-md' : 'bg-white border-slate-200 hover:border-purple-200'}`}>
                             <div className={`p-3 rounded-xl shadow-sm transition-colors ${selectedTier === 'pro' ? 'bg-purple-500 text-white' : 'bg-purple-50 text-purple-500 group-hover:bg-purple-100'}`}><Sparkles className="w-6 h-6" /></div>
@@ -39,7 +39,7 @@ export const StartOptionsModal: React.FC<StartOptionsModalProps> = ({ isOpen, on
                         </button>
                         <button onClick={() => setSelectedTier('full')} className={`w-full p-4 rounded-2xl flex items-start gap-4 transition-all group text-left border ${selectedTier === 'full' ? 'bg-emerald-50 border-emerald-300 ring-2 ring-emerald-200 shadow-md' : 'bg-white border-slate-200 hover:border-emerald-200'}`}>
                             <div className={`p-3 rounded-xl shadow-sm transition-colors ${selectedTier === 'full' ? 'bg-emerald-500 text-white' : 'bg-emerald-50 text-emerald-500 group-hover:bg-emerald-100'}`}><Layers className="w-6 h-6" /></div>
-                            <div><h4 className={`font-bold text-sm ${selectedTier === 'full' ? 'text-emerald-800' : 'text-slate-700'}`}>Full Mode</h4><p className="text-xs text-slate-500">Dịch với 3 luồng, ưu tiên Hydrogen. Auto Fix dùng nhóm model hỗ trợ.</p></div>
+                            <div><h4 className={`font-bold text-sm ${selectedTier === 'full' ? 'text-emerald-800' : 'text-slate-700'}`}>Full Mode</h4><p className="text-xs text-slate-500">Dịch với 3 luồng, ưu tiên Helium và Hydrogen. Auto Fix dùng nhóm model hỗ trợ.</p></div>
                         </button>
                     </div>
                 </div>

@@ -105,6 +105,21 @@ describe('Gemini Free Tier projects', () => {
         await expect(listCompatibleGeminiModels('key')).resolves.toEqual([modelId]);
     });
 
+    it('refreshes saved projects with Helium while retaining the catalog on request failure', async () => {
+        const projects = [
+            { id: 'first-project', key: 'first', modelIds: [modelId] },
+            { id: 'key:existing', key: 'second', modelIds: [flashId] }
+        ];
+        list.mockReset().mockResolvedValueOnce([
+            { name: 'models/gemini-helium', supportedActions: ['generateContent'] },
+            { name: 'models/' + modelId, supportedActions: ['generateContent'] }
+        ]).mockRejectedValueOnce(new Error('timeout'));
+        const result = await importGeminiProjects('first\nsecond', projects, new AbortController().signal);
+        expect(result.projects).toEqual([{ ...projects[0], modelIds: ['gemini-helium', modelId] }, projects[1]]);
+        expect(result.accepted).toBe(1);
+        expect(result.errors).toHaveLength(1);
+    });
+
     it('accepts multiple bare keys and optional project IDs, retaining valid entries when one fails', async () => {
         const catalog = [{ name: 'models/' + modelId, supportedActions: ['generateContent'] }];
         list.mockReset().mockResolvedValueOnce(catalog).mockRejectedValueOnce(new Error('API_KEY_INVALID'))

@@ -13,6 +13,7 @@ import { currentQaStatus } from '../services/workflows/translate/qaState';
 const primaryModelBadge = 'bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 border-primary-200 dark:border-primary-800';
 const flashModelBadge = 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800';
 const WORKSPACE_MODEL_FILTERS = [
+    { id: 'gemini-helium', label: 'Helium', color: primaryModelBadge },
     { id: 'gemini-4-hydrogen', label: '4 Hydrogen', color: primaryModelBadge },
     { id: 'gemini-3.1-pro-preview', label: '3.1 Pro', color: primaryModelBadge },
     { id: 'gemini-3.8-flash', label: '3.8 Flash', color: primaryModelBadge },

@@ -22,6 +22,7 @@ describe('model role routing', () => {
     it('prioritizes 3.1 Pro for the pro translation tier', () => {
         expect(getEffectiveModelsForTier('pro', 'translate', enabled)).toEqual([
             'gemini-3.1-pro-preview',
+            'gemini-helium',
             'gemini-4-hydrogen',
             'gemini-3.8-flash',
             'gemini-3-flash-preview',

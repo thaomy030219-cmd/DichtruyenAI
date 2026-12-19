@@ -30,12 +30,12 @@ describe('translation stream QA integration', () => {
       yield { text: files.map((_, index) => `[[[part_${index + 1}]]]\n${target}\n[[[/part_${index + 1}]]]`).join('\n') };
     })());
   });
-  it('streams direct translation with Hydrogen when enabled', async () => {
+  it.each(['gemini-helium', 'gemini-4-hydrogen'])('streams direct translation with %s when enabled', async model => {
     vi.mocked(reviewAndRepairBatch).mockResolvedValue(new Map(files.map(file => [file.id, verdict('PASS')])));
-    const enabled = ['gemini-4-hydrogen', 'gemini-3.8-flash'];
+    const enabled = [model, 'gemini-3.8-flash'];
     const result = await translateBatchStream(files, 'Dịch', '林墨=Lâm Mặc', '', enabled, '', vi.fn(), undefined, 'normal', enabled, story);
-    expect(result.model).toBe('gemini-4-hydrogen');
-    expect(stream).toHaveBeenCalledWith(expect.objectContaining({ model: 'gemini-4-hydrogen' }));
+    expect(result.model).toBe(model);
+    expect(stream).toHaveBeenCalledWith(expect.objectContaining({ model }));
     expect(stream.mock.calls[0][0].config).not.toHaveProperty('temperature');
   });
   it('keeps deferred and suspect chapters out of translation retry and verified memory', async () => {
